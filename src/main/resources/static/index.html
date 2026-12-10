@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#122a24">
+  <title>Ledger • Banking</title>
+  <link rel="stylesheet" href="/ui/banking.css">
+  <script defer src="/ui/banking.js"></script>
+</head>
+<body>
+  <main id="auth" class="auth">
+    <section class="auth-cover">
+      <div class="brand"><span class="mark" aria-hidden="true">▥</span> Ledger</div>
+      <div class="auth-intro">
+        <h1>Banking, in one place.</h1>
+        <p>Manage your accounts, move money, and keep track of every transaction.</p>
+      </div>
+    </section>
+    <section class="auth-content" aria-labelledby="auth-title">
+      <form id="auth-form">
+        <h2 id="auth-title">Welcome back</h2>
+        <p id="auth-copy" class="muted">Sign in to your banking dashboard.</p>
+        <label id="name-field" hidden>Full name<input name="fullName" autocomplete="name" maxlength="100" disabled></label>
+        <label>Email address<input name="email" type="email" autocomplete="username" maxlength="150" required placeholder="you@example.com"></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+        <p id="password-hint" class="muted small" hidden>Use 8–72 characters with at least one letter and one number.</p>
+        <p id="auth-error" class="error" role="alert" hidden></p>
+        <button id="auth-submit" class="primary" type="submit">Sign in</button>
+        <button id="auth-toggle" class="text-btn" type="button">Create a profile</button>
+      </form>
+    </section>
+  </main>
+
+  <div id="dashboard" class="shell" hidden>
+    <aside class="sidebar">
+      <div class="brand"><span class="mark" aria-hidden="true">▥</span> Ledger</div>
+      <nav aria-label="Banking">
+        <a href="#overview" aria-current="location"><span aria-hidden="true">◫</span> Overview</a>
+        <a href="#activity"><span aria-hidden="true">⇄</span> Activity</a>
+      </nav>
+      <button id="sign-out" class="sign-out"><span aria-hidden="true">↪</span> Sign out</button>
+    </aside>
+    <main class="workspace" id="overview">
+      <header class="page-header">
+        <div><h1>Overview</h1><p class="muted">Your accounts and recent transactions.</p></div>
+        <button class="primary" data-action="account">＋ New account</button>
+      </header>
+      <div id="notice" class="notice" role="status" hidden></div>
+
+      <section class="summary" aria-label="Account overview">
+        <div class="balance-card">
+          <label for="account-select">Selected account</label>
+          <select id="account-select" aria-label="Selected account" disabled></select>
+          <div class="balance-label">Available balance</div>
+          <div id="balance" class="balance">—</div>
+          <div class="account-number"><span id="account-number">No account selected</span><button id="copy-number" class="text-btn" type="button" disabled>Copy</button></div>
+        </div>
+        <div class="actions">
+          <h2>Move money</h2>
+          <button data-action="transfer" disabled><span class="action-icon" aria-hidden="true">↗</span> Transfer <span class="chevron" aria-hidden="true">›</span></button>
+          <button data-action="deposit" disabled><span class="action-icon" aria-hidden="true">↓</span> Deposit <span class="chevron" aria-hidden="true">›</span></button>
+          <button data-action="withdrawal" disabled><span class="action-icon" aria-hidden="true">↑</span> Withdraw <span class="chevron" aria-hidden="true">›</span></button>
+        </div>
+      </section>
+
+      <section id="activity" class="activity" aria-labelledby="activity-title">
+        <header><h2 id="activity-title">Transaction activity</h2><p id="activity-summary" class="muted"></p></header>
+        <p id="activity-message" class="empty" role="status">Loading accounts…</p>
+        <div id="activity-table" class="table-wrap" hidden>
+          <table>
+            <thead><tr><th scope="col">Transaction</th><th scope="col">Date</th><th scope="col">Status</th><th scope="col">Risk</th><th scope="col">Amount</th></tr></thead>
+            <tbody id="transactions"></tbody>
+          </table>
+        </div>
+        <footer id="pagination" hidden>
+          <button id="prev" type="button">Previous</button><span id="page-label" class="muted"></span><button id="next" type="button">Next</button>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="action-dialog" aria-labelledby="action-title">
+    <form id="action-form">
+      <header><h2 id="action-title"></h2><button id="close-dialog" type="button" class="close" aria-label="Close">×</button></header>
+      <p id="action-context" class="muted" hidden></p>
+      <label id="currency-field">Currency code<input name="currency" value="EUR" pattern="[A-Za-z]{3}" maxlength="3"></label>
+      <label id="recipient-field">Recipient account number<input name="targetAccountNumber" maxlength="34"></label>
+      <label id="amount-field">Amount<input name="amount" inputmode="decimal" pattern="[0-9]{1,15}([.,][0-9]{1,2})?" placeholder="0.00"></label>
+      <label id="description-field">Description (optional)<input name="description" maxlength="255"></label>
+      <p id="action-error" class="error" role="alert" hidden></p>
+      <button id="action-submit" type="submit" class="primary"></button>
+    </form>
+  </dialog>
+</body>
+</html>
